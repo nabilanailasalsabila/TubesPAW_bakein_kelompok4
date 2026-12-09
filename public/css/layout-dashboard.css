@@ -1,0 +1,87 @@
+/* ==========================================================
+   layout-dashboard.css : sidebar, topbar, konten dashboard
+   Pemilik: Nabila Naila Salsabila
+   ========================================================== */
+.dash { display: grid; grid-template-columns: var(--sidebar-w) minmax(0, 1fr); min-height: 100vh; }
+
+.sidebar {
+    position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column;
+    background: var(--c-espresso); color: rgba(255, 255, 255, .78); padding: var(--sp-5) var(--sp-4);
+}
+.sidebar .brand { color: #fff; padding: 0 var(--sp-2) var(--sp-5); border-bottom: 1px solid rgba(255, 255, 255, .08); }
+.sidebar .brand small { display: block; font-size: 10px; font-weight: 500; letter-spacing: .16em; color: rgba(255, 255, 255, .5); text-transform: uppercase; }
+.side-label { margin: var(--sp-6) var(--sp-2) var(--sp-2); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: rgba(255, 255, 255, .42); font-weight: 600; }
+.side-nav { display: flex; flex-direction: column; gap: 2px; }
+.side-nav a {
+    display: flex; align-items: center; gap: var(--sp-3); padding: 10px 12px; border-radius: var(--r-md);
+    font-size: var(--fs-sm); font-weight: 500;
+}
+.side-nav a:hover { background: rgba(255, 255, 255, .06); color: #fff; }
+.side-nav a.is-active { background: var(--c-brand); color: #fff; box-shadow: inset 3px 0 0 var(--c-amber); }
+.side-nav .side-count { margin-left: auto; min-width: 22px; padding: 1px 7px; border-radius: var(--r-pill); background: var(--c-amber); color: var(--c-espresso); font-size: 11px; font-weight: 700; text-align: center; }
+.side-foot { margin-top: auto; padding: var(--sp-4); border-radius: var(--r-md); background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .08); font-size: var(--fs-xs); }
+.side-foot strong { color: #fff; display: block; font-size: var(--fs-sm); }
+
+.main { display: flex; flex-direction: column; min-width: 0; }
+.topbar {
+    position: sticky; top: 0; z-index: 30; height: var(--topbar-h);
+    display: flex; align-items: center; gap: var(--sp-4); padding: 0 var(--sp-8);
+    background: rgba(255, 255, 255, .96); border-bottom: 1px solid var(--c-border); backdrop-filter: blur(6px);
+}
+.topbar-title h1 { font-size: var(--fs-lg); }
+.topbar-title p { font-size: var(--fs-xs); color: var(--c-muted); }
+.topbar-right { margin-left: auto; display: flex; align-items: center; gap: var(--sp-4); }
+.online-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: var(--r-pill); background: var(--c-success-bg); color: var(--c-success); font-size: var(--fs-xs); font-weight: 600; }
+.online-pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.user-chip { display: flex; align-items: center; gap: var(--sp-2); padding-left: var(--sp-4); border-left: 1px solid var(--c-border); }
+.user-chip strong { display: block; font-size: var(--fs-sm); line-height: 1.2; }
+.user-chip span { font-size: var(--fs-xs); color: var(--c-muted); }
+.sidebar-toggle { display: none; background: none; border: 1px solid var(--c-border); border-radius: var(--r-sm); width: 38px; height: 38px; place-items: center; }
+
+.content { padding: var(--sp-8); display: flex; flex-direction: column; gap: var(--sp-6); }
+.content-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-4); flex-wrap: wrap; }
+.content-head h2 { font-size: var(--fs-2xl); }
+.content-head p { color: var(--c-muted); margin-top: 4px; font-size: var(--fs-sm); }
+
+.stat { padding: var(--sp-5); display: flex; flex-direction: column; gap: var(--sp-2); }
+.stat-top { display: flex; align-items: center; justify-content: space-between; }
+.stat-icon { width: 40px; height: 40px; border-radius: var(--r-md); display: grid; place-items: center; background: var(--c-brand-50); color: var(--c-brand); }
+.stat-icon.is-blue { background: var(--c-info-bg); color: var(--c-info); }
+.stat-icon.is-amber { background: var(--c-amber-50); color: var(--c-amber-600); }
+.stat-icon.is-green { background: var(--c-success-bg); color: var(--c-success); }
+.stat-label { font-size: var(--fs-sm); color: var(--c-muted); margin-top: var(--sp-2); }
+.stat-value { font-size: var(--fs-2xl); font-weight: 700; letter-spacing: -0.02em; }
+
+.toolbar { display: flex; gap: var(--sp-3); align-items: center; flex-wrap: wrap; }
+.toolbar .input, .toolbar .select { min-height: 40px; width: auto; }
+.search { position: relative; }
+.search .icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--c-subtle); }
+.search .input { padding-left: 38px; min-width: 240px; }
+
+.detail-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: var(--sp-6); align-items: start; }
+.kv { display: grid; grid-template-columns: 140px 1fr; gap: 10px var(--sp-4); font-size: var(--fs-sm); }
+.kv dt { color: var(--c-muted); }
+.kv dd { margin: 0; font-weight: 500; }
+.dash-backdrop { display: none; }
+
+@media (max-width: 1080px) {
+    .detail-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 900px) {
+    .dash { grid-template-columns: 1fr; }
+    .sidebar { position: fixed; left: 0; top: 0; bottom: 0; z-index: 60; width: 272px; transform: translateX(-100%); transition: transform .2s ease-out; }
+    .dash.is-nav-open .sidebar { transform: none; }
+    .dash.is-nav-open .dash-backdrop { display: block; position: fixed; inset: 0; z-index: 55; background: rgba(31, 26, 23, .4); }
+    .sidebar-toggle { display: inline-grid; }
+    .topbar { padding: 0 var(--sp-4); }
+    .content { padding: var(--sp-5) var(--sp-4); }
+    .online-pill { display: none; }
+}
+@media (max-width: 560px) {
+    .user-chip div { display: none; }
+    .user-chip { border-left: 0; padding-left: 0; }
+    .search .input { min-width: 0; width: 100%; }
+    .search, .toolbar > * { flex: 1 1 100%; }
+    .kv { grid-template-columns: 1fr; gap: 2px; }
+    .kv dd { margin-bottom: var(--sp-2); }
+}
