@@ -1,0 +1,67 @@
+/* ==========================================================
+   layout-publik.css : navbar, hero, footer web pengunjung
+   Pemilik: Galih Irgy Fachridza
+   ========================================================== */
+.publik { --c-primary: var(--c-amber); --c-primary-hover: var(--c-amber-600); --c-primary-text: var(--c-espresso); background: var(--c-bg); }
+
+.nav { position: sticky; top: 0; z-index: 40; background: rgba(42, 29, 24, .97); color: #fff; backdrop-filter: blur(6px); }
+.nav-inner { display: flex; align-items: center; gap: var(--sp-6); height: 68px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: var(--fs-lg); }
+.brand-mark {
+    width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center;
+    background: var(--c-amber); color: var(--c-espresso); font-family: var(--font-display); font-size: 20px;
+}
+.brand span b { color: var(--c-amber); font-weight: 700; }
+.nav-links { display: flex; gap: var(--sp-1); margin-left: var(--sp-4); }
+.nav-links a { padding: 8px 12px; border-radius: var(--r-sm); font-size: var(--fs-sm); font-weight: 500; color: rgba(255, 255, 255, .78); }
+.nav-links a:hover, .nav-links a.is-active { color: #fff; background: rgba(255, 255, 255, .08); }
+.nav-right { margin-left: auto; display: flex; align-items: center; gap: var(--sp-3); }
+.nav-status { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: var(--r-pill); background: rgba(255, 255, 255, .08); font-size: var(--fs-xs); }
+.nav-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #4ade80; }
+.nav .btn-outline { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .3); }
+.nav .btn-outline:hover { border-color: #fff; }
+.nav-user { position: relative; }
+.nav-user summary { list-style: none; display: inline-flex; align-items: center; gap: var(--sp-2); cursor: pointer; padding: 4px 8px 4px 4px; border-radius: var(--r-pill); }
+.nav-user summary::-webkit-details-marker { display: none; }
+.nav-user summary:hover { background: rgba(255, 255, 255, .08); }
+.avatar { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--c-brand-50); color: var(--c-brand); font-size: var(--fs-xs); font-weight: 700; flex: none; }
+.dropdown {
+    position: absolute; right: 0; top: calc(100% + 8px); width: 220px; padding: var(--sp-2);
+    background: var(--c-surface); color: var(--c-text); border: 1px solid var(--c-border);
+    border-radius: var(--r-md); box-shadow: var(--shadow-lg);
+}
+.dropdown a, .dropdown button { display: flex; align-items: center; gap: var(--sp-2); width: 100%; padding: 10px 12px; border: 0; background: none; border-radius: var(--r-sm); font-size: var(--fs-sm); text-align: left; }
+.dropdown a:hover, .dropdown button:hover { background: var(--c-surface-2); }
+.nav-toggle { display: none; background: none; border: 0; color: #fff; padding: 6px; }
+
+.page { padding: var(--sp-8) 0 var(--sp-12); }
+.page-head { margin-bottom: var(--sp-6); }
+.page-head h1 { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-3xl); }
+.page-head p { color: var(--c-muted); margin-top: 6px; }
+.back-link { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-sm); color: var(--c-muted); margin-bottom: var(--sp-4); }
+.back-link:hover { color: var(--c-text); }
+
+.footer { background: var(--c-espresso); color: rgba(255, 255, 255, .72); padding: var(--sp-10) 0 var(--sp-6); font-size: var(--fs-sm); }
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: var(--sp-8); }
+.footer h4 { color: #fff; font-size: var(--fs-sm); margin-bottom: var(--sp-3); }
+.footer li + li { margin-top: 6px; }
+.footer a:hover { color: #fff; }
+.footer-bottom { margin-top: var(--sp-8); padding-top: var(--sp-4); border-top: 1px solid rgba(255, 255, 255, .1); display: flex; justify-content: space-between; gap: var(--sp-3); flex-wrap: wrap; font-size: var(--fs-xs); }
+
+@media (max-width: 860px) {
+    .nav-toggle { display: inline-flex; }
+    .nav-links {
+        display: none; position: absolute; left: 0; right: 0; top: 68px; margin: 0;
+        flex-direction: column; padding: var(--sp-3) var(--sp-4) var(--sp-4); background: var(--c-espresso);
+        border-top: 1px solid rgba(255, 255, 255, .08);
+    }
+    .nav.is-open .nav-links { display: flex; }
+    .nav-links a { padding: 12px; }
+    .nav-status { display: none; }
+    .footer-grid { grid-template-columns: 1fr; gap: var(--sp-6); }
+}
+@media (max-width: 480px) {
+    .nav-inner { gap: var(--sp-3); }
+    .nav-right .btn-outline { display: none; }
+    .page-head h1 { font-size: var(--fs-2xl); }
+}
