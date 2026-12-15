@@ -4,11 +4,16 @@
 | Modul Pesanan & Produksi. Pemilik: Nabila Naila Salsabila
 */
 
+use App\Http\Controllers\Pesanan\LacakController;
 use App\Http\Controllers\Pesanan\PesanController;
 use App\Http\Controllers\Pesanan\PesananController;
 use App\Http\Controllers\Pesanan\RasaController;
 use App\Http\Controllers\Pesanan\UkuranController;
 use Illuminate\Support\Facades\Route;
+
+// Publik: use case "Melacak Status Pesanan"
+Route::get('/lacak', [LacakController::class, 'index'])->name('lacak.index');
+Route::get('/lacak/hasil', [LacakController::class, 'search'])->middleware('throttle:20,1')->name('lacak.search');
 
 // Pelanggan: use case "Memesan Custom Cake"
 Route::middleware(['auth', 'role:pelanggan'])->group(function () {
