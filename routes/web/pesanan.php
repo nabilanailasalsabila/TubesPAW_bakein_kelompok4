@@ -7,6 +7,7 @@
 use App\Http\Controllers\Pesanan\LacakController;
 use App\Http\Controllers\Pesanan\PesanController;
 use App\Http\Controllers\Pesanan\PesananController;
+use App\Http\Controllers\Pesanan\ProduksiController;
 use App\Http\Controllers\Pesanan\RasaController;
 use App\Http\Controllers\Pesanan\UkuranController;
 use Illuminate\Support\Facades\Route;
@@ -27,8 +28,11 @@ Route::middleware(['auth', 'role:pelanggan'])->group(function () {
     Route::patch('/pesanan/{order}/batal', [PesananController::class, 'cancel'])->name('pesanan.cancel');
 });
 
-// Admin dan kasir: master data rasa serta ukuran
+// Admin dan kasir: master data rasa serta ukuran dan use case "Memperbarui Produksi"
 Route::middleware(['auth', 'role:admin,kasir'])->prefix('dashboard')->group(function () {
+    Route::get('/produksi', [ProduksiController::class, 'index'])->name('produksi.index');
+    Route::patch('/produksi/{order}', [ProduksiController::class, 'update'])->name('produksi.update');
+
     // Master data pilihan custom cake
     Route::resource('rasa', RasaController::class)->parameters(['rasa' => 'rasa']);
     Route::resource('ukuran', UkuranController::class)->parameters(['ukuran' => 'ukuran']);
