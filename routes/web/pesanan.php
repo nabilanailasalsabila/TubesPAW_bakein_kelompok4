@@ -6,6 +6,7 @@
 
 use App\Http\Controllers\Pesanan\LacakController;
 use App\Http\Controllers\Pesanan\PesanController;
+use App\Http\Controllers\Pesanan\PesananAdminController;
 use App\Http\Controllers\Pesanan\PesananController;
 use App\Http\Controllers\Pesanan\ProduksiController;
 use App\Http\Controllers\Pesanan\RasaController;
@@ -28,8 +29,14 @@ Route::middleware(['auth', 'role:pelanggan'])->group(function () {
     Route::patch('/pesanan/{order}/batal', [PesananController::class, 'cancel'])->name('pesanan.cancel');
 });
 
-// Admin dan kasir: master data rasa serta ukuran dan use case "Memperbarui Produksi"
+// Admin dan kasir: use case "Menyetujui Pesanan", "Memperbarui Produksi", dan master data rasa serta ukuran
 Route::middleware(['auth', 'role:admin,kasir'])->prefix('dashboard')->group(function () {
+    Route::get('/pesanan', [PesananAdminController::class, 'index'])->name('admin.pesanan.index');
+    Route::get('/pesanan/{order}', [PesananAdminController::class, 'show'])->name('admin.pesanan.show');
+    Route::patch('/pesanan/{order}/setujui', [PesananAdminController::class, 'approve'])->name('admin.pesanan.approve');
+    Route::patch('/pesanan/{order}/tolak', [PesananAdminController::class, 'reject'])->name('admin.pesanan.reject');
+    Route::delete('/pesanan/{order}', [PesananAdminController::class, 'destroy'])->middleware('role:admin')->name('admin.pesanan.destroy');
+
     Route::get('/produksi', [ProduksiController::class, 'index'])->name('produksi.index');
     Route::patch('/produksi/{order}', [ProduksiController::class, 'update'])->name('produksi.update');
 
