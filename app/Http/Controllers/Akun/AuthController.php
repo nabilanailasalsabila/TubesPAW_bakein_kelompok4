@@ -24,25 +24,21 @@ public function login(LoginRequest $request): RedirectResponse
                 'email' => __('auth.throttle', ['seconds' => RateLimiter::availableIn($key)]),
             ]);
         }
-        if (! Auth::attempt($request->only('email', 'password'), $request
->boolean('remember'))) {
+        if (! Auth::attempt($request->only('email', 'password'), $request->boolean('remember'))) {
             RateLimiter::hit($key);
             throw ValidationException::withMessages(['email' => __('auth.failed')]);
         }
         if (! Auth::user()->is_active) {
             Auth::logout();
-            throw ValidationException::withMessages(['email' => 'Akun Anda sedang 
-dinonaktifkan. Hubungi admin Bake In.']);
+            throw ValidationException::withMessages(['email' => 'Akun Anda sedang dinonaktifkan. Hubungi admin Bake In.']);
         }
         RateLimiter::clear($key);
         $request->session()->regenerate();
         $user = Auth::user();
         if ($user->isInternal()) {
-            return redirect()->intended(route('dashboard'))->with('success', 'Selamat datang 
-kembali, '.$user->name.'.');
+            return redirect()->intended(route('dashboard'))->with('success', 'Selamat datang kembali, '.$user->name.'.');
         }
-        return redirect()->intended(url('/'))->with('success', 'Halo '.$user->name.', selamat 
-datang kembali.');
+        return redirect()->intended(url('/'))->with('success', 'Halo '.$user->name.', selamat datang kembali.');
     }
     public function showRegister(): View
     {
@@ -50,12 +46,10 @@ datang kembali.');
     }
     public function register(RegisterRequest $request): RedirectResponse
     {
-        $user = User::create($request->validated() + ['role' => 'pelanggan', 'is_active' => 
-true]);
+        $user = User::create($request->validated() + ['role' => 'pelanggan', 'is_active' => true]);
         Auth::login($user);
         $request->session()->regenerate();
-        return redirect()->intended(url('/'))->with('success', 'Akun berhasil dibuat. Sekarang 
-Anda bisa memesan custom cake.');
+        return redirect()->intended(url('/'))->with('success', 'Akun berhasil dibuat. Sekarang Anda bisa memesan custom cake.');
     }
     public function logout(Request $request): RedirectResponse
     {
