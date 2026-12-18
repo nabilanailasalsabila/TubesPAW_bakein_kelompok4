@@ -4,6 +4,7 @@
 */
 use App\Http\Controllers\Akun\AuthController;
 use App\Http\Controllers\Akun\ProfilController;
+use App\Http\Controllers\Akun\RingkasanController;
 use Illuminate\Support\Facades\Route;
 Route::middleware('guest')->group(function () {
 Route::get('/masuk', [AuthController::class, 'showLogin'])->name('login');
@@ -15,4 +16,7 @@ Route::post('/keluar', [AuthController::class, 'logout'])->middleware('auth')->n
 Route::middleware(['auth', 'role:pelanggan'])->group(function () {
 Route::get('/akun/profil', [ProfilController::class, 'edit'])->name('profil.edit');
 Route::put('/akun/profil', [ProfilController::class, 'update'])->name('profil.update');
+});
+Route::middleware(['auth', 'role:admin,kasir'])->prefix('dashboard')->group(function () {
+Route::get('/', RingkasanController::class)->name('dashboard');
 });
