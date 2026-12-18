@@ -1,0 +1,33 @@
+/* ==========================================================
+pengguna.css : halaman kelola pengguna dan ringkasan
+Pemilik: Abiyyu Wahyu Adji
+========================================================== */
+.user-cell { display: flex; align-items: center; gap: var(--sp-3); }
+.user-cell strong { display: block; }
+.user-cell span { font-size: var(--fs-xs); color: var(--c-muted); }
+.role-summary { display: flex; gap: var(--sp-3); flex-wrap: wrap; }
+.role-summary .badge { font-size: var(--fs-sm); padding: 6px 12px; }
+.form-card { max-width: 760px; }
+/* Grafik batang tren penjualan (CSS murni) */
+.bar-chart { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--sp-3); align-items: end; height: 220px; padding-top: var(--sp-4); border-bottom: 1px solid var(--c-border); 
+}
+.bar-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; height: 100%; }
+.bar { width: 100%; max-width: 48px; border-radius: 8px 8px 2px 2px; background: linear-gradient(180deg, var(--c-amber), var(--c-brand)); min-height: 4px; position: relative; }
+.bar-col.is-today .bar { background: linear-gradient(180deg, #ffbe4d, var(--c-espresso)); }
+.bar-value { font-size: 10px; color: var(--c-muted); white-space: nowrap; }
+.bar-labels { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--sp-3); text-align: center; font-size: var(--fs-xs); color: var(--c-muted); padding-top: var(--sp-2); }
+.bar-labels strong { display: block; color: var(--c-text); font-weight: 600; }
+.attention-list { display: flex; flex-direction: column; gap: var(--sp-3); }
+.attention-item { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) 
+var(--sp-4); border: 1px solid var(--c-border); border-radius: var(--r-md); background: var(--
+c-surface-2); }
+.attention-item:hover { border-color: var(--c-border-strong); background: #fff; }
+.attention-item .stat-icon { width: 36px; height: 36px; }
+.attention-item strong { display: block; font-size: var(--fs-sm); }
+.attention-item span { font-size: var(--fs-xs); color: var(--c-muted); }
+.attention-item .icon:last-child { margin-left: auto; color: var(--c-subtle); }
+.dash-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: var(--
+sp-6); align-items: start; }
+@media (max-width: 1080px) { .dash-grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .bar-value { display: none; } .bar-chart, .bar-labels { gap: 6px; } 
+}
