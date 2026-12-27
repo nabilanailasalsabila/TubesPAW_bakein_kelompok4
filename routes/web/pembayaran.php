@@ -5,6 +5,7 @@
 */
 
 use App\Http\Controllers\Pembayaran\KasirController;
+use App\Http\Controllers\Pembayaran\LaporanController;
 use App\Http\Controllers\Pembayaran\MetodeBayarController;
 use App\Http\Controllers\Pembayaran\PembayaranController;
 use App\Http\Controllers\Pembayaran\StrukController;
@@ -23,6 +24,8 @@ Route::get('/struk/{order}', StrukController::class)->middleware('auth')->name('
 Route::middleware(['auth', 'role:admin,kasir'])->prefix('dashboard')->group(function () {
     Route::get('/kasir', [KasirController::class, 'index'])->name('kasir.index');
     Route::post('/kasir', [KasirController::class, 'store'])->name('kasir.store');
+    Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
+    Route::get('/laporan/ekspor', [LaporanController::class, 'export'])->name('laporan.export');
 });
 
 // Khusus admin: kelola metode pembayaran
