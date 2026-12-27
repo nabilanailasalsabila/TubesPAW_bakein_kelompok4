@@ -1,0 +1,85 @@
+/* ==========================================================
+   pesanan.css : form pesan, riwayat, detail, lacak, approval.
+   Pemilik: Nabila Naila Salsabila
+   ========================================================== */
+
+/* Form pesan custom cake */
+.order-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-6); align-items: start; }
+.order-step { border: 1px solid var(--c-border); margin: 0; min-width: 0; }
+.order-step legend { display: flex; align-items: center; gap: var(--sp-3); font-weight: 700; font-size: var(--fs-lg); padding: 0; float: left; width: 100%; margin-bottom: var(--sp-3); }
+.order-step legend .opt { font-weight: 400; font-size: var(--fs-sm); color: var(--c-subtle); }
+.order-step legend + * { clear: both; }
+.order-step .help:first-of-type { margin-top: var(--sp-2); }
+.step-no { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--c-espresso); color: #fff; font-size: var(--fs-sm); }
+
+.choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); clear: both; }
+.choice-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.choice-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.choice { position: relative; cursor: pointer; display: block; }
+.choice input { position: absolute; opacity: 0; inset: 0; pointer-events: none; }
+.choice-body { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; height: 100%; padding: var(--sp-4); border: 1.5px solid var(--c-border); border-radius: var(--r-md); background: var(--c-surface); transition: border-color .15s, box-shadow .15s, background .15s; }
+.choice:hover .choice-body { border-color: var(--c-border-strong); }
+.choice input:checked + .choice-body { border-color: var(--c-amber); background: var(--c-amber-50); box-shadow: var(--ring); }
+.choice input:focus-visible + .choice-body { box-shadow: var(--ring); }
+.choice-art { width: 100%; aspect-ratio: 4 / 3; border-radius: var(--r-sm); overflow: hidden; background: var(--c-cream); display: block; margin-bottom: 6px; }
+.choice-art img, .choice-art svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+.choice-flag { position: absolute; top: 10px; right: 10px; }
+.swatch { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--c-border); margin-bottom: 4px; }
+.size-big { font-size: var(--fs-xl); }
+
+.order-summary { position: sticky; top: 88px; }
+.summary-list { display: grid; gap: 10px; font-size: var(--fs-sm); margin: 0; }
+.summary-list div { display: flex; justify-content: space-between; gap: var(--sp-3); }
+.summary-list dt { color: var(--c-muted); }
+.summary-list dd { margin: 0; font-weight: 600; text-align: right; }
+.summary-total { display: flex; justify-content: space-between; align-items: baseline; padding-top: var(--sp-3); border-top: 1px dashed var(--c-border-strong); }
+.summary-total strong { font-size: var(--fs-xl); }
+
+/* Riwayat pesanan */
+.order-list { display: grid; gap: var(--sp-4); }
+.order-card { display: flex; justify-content: space-between; gap: var(--sp-5); padding: var(--sp-5); }
+.order-card-main { display: grid; gap: 6px; flex: 1; min-width: 0; }
+.order-card-main h3 { font-size: var(--fs-lg); }
+.order-card-side { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: var(--sp-2); }
+.order-card-side .money { font-size: var(--fs-lg); }
+
+/* Detail pesanan */
+.detail-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: var(--sp-6); align-items: start; }
+.ref-image { max-width: 240px; border-radius: var(--r-md); border: 1px solid var(--c-border); }
+.proof-image { width: 100%; max-height: 320px; object-fit: contain; border-radius: var(--r-sm); border: 1px solid var(--c-border); background: var(--c-surface-2); margin-top: var(--sp-2); }
+.pay-item { display: grid; gap: 4px; padding: var(--sp-3); border: 1px solid var(--c-border); border-radius: var(--r-md); }
+.pay-item.is-old { opacity: .7; }
+
+/* Timeline status */
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.timeline li { position: relative; display: flex; gap: var(--sp-3); padding-bottom: var(--sp-5); color: var(--c-subtle); }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline li::before { content: ""; position: absolute; left: 13px; top: 28px; bottom: 0; width: 2px; background: var(--c-border); }
+.timeline li:last-child::before { display: none; }
+.timeline li div { display: grid; gap: 2px; padding-top: 4px; }
+.timeline-dot { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--c-border-strong); background: var(--c-surface); display: grid; place-items: center; z-index: 1; }
+.timeline li.is-done { color: var(--c-text); }
+.timeline li.is-done .timeline-dot { background: var(--c-success); border-color: var(--c-success); color: #fff; }
+.timeline li.is-done::before { background: var(--c-success); }
+.timeline li.is-current { color: var(--c-text); }
+.timeline li.is-current .timeline-dot { border-color: var(--c-amber); box-shadow: var(--ring); }
+.timeline li.is-current .timeline-dot::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--c-amber); }
+
+/* Riwayat log admin */
+.log-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-4); }
+.log-list li { display: flex; gap: var(--sp-3); }
+.log-list li div { display: grid; gap: 2px; }
+.log-dot { flex: none; width: 10px; height: 10px; margin-top: 6px; border-radius: 50%; background: var(--c-brand); }
+
+.lacak-form { display: grid; gap: var(--sp-4); }
+
+@media (max-width: 960px) {
+    .order-layout, .detail-layout { grid-template-columns: minmax(0, 1fr); }
+    .order-summary { position: static; }
+    .choice-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+    .choice-grid, .choice-grid-3 { grid-template-columns: 1fr; }
+    .order-card { flex-direction: column; }
+    .order-card-side { align-items: flex-start; }
+}
