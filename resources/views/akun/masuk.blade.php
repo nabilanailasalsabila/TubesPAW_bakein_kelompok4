@@ -37,11 +37,6 @@
                     <button type="submit" class="btn btn-primary btn-lg btn-block">Masuk <x-icon name="arrow-right"/></button>
                 </form>
                 <p class="auth-switch">Belum punya akun? <a href="{{ route('register') }}">Daftar sekarang</a></p>
-                <div class="demo-accounts">
-                    <strong>Akun uji coba:</strong><br>
-                    Admin <code>admin@bakein.id</code>, Kasir <code>kasir@bakein.id</code> (sandi <code>bakein123</code>)<br>
-                    Pelanggan <code>nadia@contoh.id</code> (sandi <code>password123</code>)
-                </div>
             </div>
         </div>
     </div>
