@@ -1,0 +1,58 @@
+
+/* ==========================================================
+   pembayaran.css : halaman bayar, metode bayar, struk.
+   Pemilik: Davina Farodisa
+   ========================================================== */
+.pay-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-6); align-items: start; }
+
+.method-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--sp-3); clear: both; }
+.method-option { position: relative; cursor: pointer; }
+.method-option input { position: absolute; opacity: 0; pointer-events: none; }
+.method-body { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); border: 1.5px solid var(--c-border); border-radius: var(--r-md); background: var(--c-surface); }
+.method-body > span:last-child { display: grid; }
+.method-option input:checked + .method-body { border-color: var(--c-amber); background: var(--c-amber-50); box-shadow: var(--ring); }
+.method-option input:focus-visible + .method-body { box-shadow: var(--ring); }
+.method-icon { width: 36px; height: 36px; border-radius: var(--r-sm); background: var(--c-cream); color: var(--c-brand); display: grid; place-items: center; flex: none; }
+.method-detail { margin-top: var(--sp-5); }
+
+.qris-box { display: flex; gap: var(--sp-5); align-items: center; padding: var(--sp-4); border: 1px dashed var(--c-border-strong); border-radius: var(--r-md); background: var(--c-surface-2); }
+.qris-image { width: 240px; height: 240px; object-fit: contain; background: #fff; border-radius: var(--r-sm); border: 1px solid var(--c-border); padding: 8px; flex: none; }
+.bank-box { display: grid; gap: var(--sp-2); padding: var(--sp-4); border: 1px dashed var(--c-border-strong); border-radius: var(--r-md); background: var(--c-surface-2); }
+.account-no { font-size: var(--fs-xl); letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+
+.upload-drop { display: grid; place-items: center; min-height: 180px; margin-top: var(--sp-4); border: 2px dashed var(--c-border-strong); border-radius: var(--r-md); background: var(--c-surface-2); cursor: pointer; padding: var(--sp-4); text-align: center; clear: both; }
+.upload-drop:hover { border-color: var(--c-amber); }
+.upload-drop .file-preview { max-height: 260px; width: auto; }
+.upload-hint { display: grid; justify-items: center; gap: 4px; color: var(--c-muted); }
+input[type=file]:focus-visible + * , .upload-drop:focus-within { box-shadow: var(--ring); }
+
+.method-thumb { display: grid; place-items: center; color: var(--c-brand); background: var(--c-cream); }
+.qris-preview { width: 160px; height: 160px; object-fit: contain; background: #fff; }
+.text-warning { color: var(--c-warning); }
+
+/* Struk */
+.struk-page { background: var(--c-bg); padding: var(--sp-8) var(--sp-4); }
+.receipt { max-width: 360px; margin: 0 auto; background: #fff; padding: var(--sp-6); border-radius: var(--r-md); box-shadow: var(--shadow-md); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+.receipt-head { display: grid; justify-items: center; text-align: center; gap: 2px; padding-bottom: var(--sp-4); border-bottom: 1px dashed var(--c-border-strong); color: var(--c-muted); }
+.receipt-brand { font-family: var(--font-display); font-size: var(--fs-2xl); color: var(--c-text); font-weight: 400; }
+.receipt-meta, .receipt-total { display: grid; gap: 4px; padding: var(--sp-3) 0; border-bottom: 1px dashed var(--c-border-strong); }
+.receipt-meta div, .receipt-total div { display: flex; justify-content: space-between; gap: var(--sp-3); }
+.receipt-meta span:first-child { color: var(--c-muted); }
+.receipt-items { list-style: none; margin: 0; padding: var(--sp-3) 0; display: grid; gap: var(--sp-2); border-bottom: 1px dashed var(--c-border-strong); }
+.receipt-sub { color: var(--c-muted); font-size: var(--fs-xs); }
+.receipt-total .grand { font-weight: 700; font-size: var(--fs-lg); }
+.receipt-foot { text-align: center; color: var(--c-muted); padding-top: var(--sp-4); font-size: var(--fs-xs); }
+.receipt-actions { display: flex; justify-content: center; gap: var(--sp-3); margin-top: var(--sp-6); }
+
+@media print {
+    .no-print { display: none !important; }
+    .struk-page { background: #fff; padding: 0; }
+    .receipt { box-shadow: none; padding: 0; max-width: 80mm; }
+}
+@media (max-width: 960px) {
+    .pay-layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+    .qris-box { flex-direction: column; text-align: center; }
+    .qris-image { width: 200px; height: 200px; }
+}
