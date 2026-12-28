@@ -1,0 +1,481 @@
+/* ==========================================================
+   katalog.css : beranda, katalog, detail produk, kelola produk
+   Pemilik: Galih Irgy Fachridza
+   ========================================================== */
+
+/* ---------- Hero ---------- */
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: var(--sp-12) 0;
+    background: var(--c-espresso);
+    color: #fff;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: var(--sp-10);
+    align-items: center;
+}
+
+.hero h1 {
+    margin-top: var(--sp-3);
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--fs-4xl);
+    line-height: 1.05;
+}
+
+.hero p.lead {
+    max-width: 520px;
+    margin-top: var(--sp-4);
+    color: rgba(255, 255, 255, .75);
+    font-size: var(--fs-lg);
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+    margin-top: var(--sp-8);
+}
+
+.hero .btn-outline {
+    background: transparent;
+    color: #fff;
+    border-color: rgba(255, 255, 255, .35);
+}
+
+.hero-art {
+    position: relative;
+}
+
+.hero-art .media {
+    aspect-ratio: 4 / 4.2;
+    border-radius: 160px 160px var(--r-xl) var(--r-xl);
+    box-shadow: var(--shadow-lg);
+}
+
+.rating-chip {
+    position: absolute;
+    left: -18px;
+    bottom: 56px;
+    padding: 10px 14px;
+    border-radius: var(--r-md);
+    background: #fff;
+    color: var(--c-text);
+    box-shadow: var(--shadow-md);
+    font-size: var(--fs-xs);
+}
+
+.rating-chip strong {
+    margin-right: 6px;
+    font-size: var(--fs-lg);
+}
+
+.rating-chip .stars {
+    color: var(--c-amber);
+    letter-spacing: 1px;
+}
+
+/* ---------- Info strip ---------- */
+.info-strip {
+    position: relative;
+    z-index: 2;
+    margin-top: calc(-1 * var(--sp-8));
+}
+
+.info-strip .card {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    padding: var(--sp-5) var(--sp-6);
+}
+
+.info-item + .info-item {
+    border-left: 1px solid var(--c-border);
+}
+
+.info-item .stat-icon {
+    background: var(--c-amber-50);
+    color: var(--c-amber-600);
+}
+
+.info-item span {
+    display: block;
+    font-size: var(--fs-xs);
+    color: var(--c-muted);
+}
+
+.info-item strong {
+    font-size: var(--fs-sm);
+}
+
+/* ---------- Section ---------- */
+.section {
+    padding: var(--sp-12) 0 0;
+}
+
+.section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    margin-bottom: var(--sp-6);
+}
+
+.section-head h2 {
+    margin-top: 6px;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--fs-3xl);
+}
+
+.section-head p {
+    margin-top: 4px;
+    color: var(--c-muted);
+}
+
+/* ---------- Kartu produk ---------- */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--sp-5);
+}
+
+.product-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: var(--r-lg);
+    transition: transform .15s, box-shadow .15s;
+}
+
+.product-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.product-card .media {
+    aspect-ratio: 4 / 3.2;
+}
+
+.product-card .stock-chip {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+}
+
+.product-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    padding: var(--sp-4);
+}
+
+.product-body h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--fs-xl);
+}
+
+.product-body .desc {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    font-size: var(--fs-xs);
+    color: var(--c-muted);
+}
+
+.product-body .price {
+    margin-top: auto;
+    padding-top: var(--sp-2);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--c-amber-600);
+}
+
+/* ---------- Banner dan CTA ---------- */
+.fresh-banner {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+    padding: var(--sp-6);
+    border-radius: var(--r-lg);
+    background: #edf5ee;
+}
+
+.fresh-banner .stat-icon {
+    background: #fff;
+    color: var(--c-success);
+}
+
+.cta-band {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-6);
+    margin-top: var(--sp-12);
+    padding: var(--sp-10);
+    border-radius: var(--r-xl);
+    background: var(--c-espresso);
+    color: #fff;
+}
+
+.cta-band h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--fs-3xl);
+}
+
+.cta-band p {
+    margin-top: 6px;
+    color: rgba(255, 255, 255, .72);
+}
+
+/* ---------- Langkah memesan ---------- */
+.steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--sp-4);
+}
+
+.step {
+    padding: var(--sp-5);
+}
+
+.step .num {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    margin-bottom: var(--sp-3);
+    border-radius: 10px;
+    background: var(--c-espresso);
+    color: #fff;
+    font-size: var(--fs-sm);
+    font-weight: 700;
+}
+
+.step h3 {
+    font-size: var(--fs-md);
+}
+
+.step p {
+    margin-top: 4px;
+    font-size: var(--fs-sm);
+    color: var(--c-muted);
+}
+
+/* ---------- Filter katalog ---------- */
+.catalog-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-3);
+    margin-bottom: var(--sp-6);
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+}
+
+.chip {
+    padding: 8px 16px;
+    border: 1px solid var(--c-border-strong);
+    border-radius: var(--r-pill);
+    background: var(--c-surface);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+}
+
+.chip:hover {
+    border-color: var(--c-text);
+}
+
+.chip.is-active {
+    background: var(--c-espresso);
+    border-color: var(--c-espresso);
+    color: #fff;
+}
+
+.chip small {
+    margin-left: 4px;
+    color: inherit;
+    opacity: .6;
+}
+
+/* ---------- Detail produk ---------- */
+.detail {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: var(--sp-10);
+    align-items: start;
+}
+
+.detail .media {
+    aspect-ratio: 1 / 1;
+    border-radius: var(--r-xl);
+}
+
+.detail h1 {
+    margin-top: var(--sp-2);
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--fs-4xl);
+    line-height: 1.05;
+}
+
+.detail .price-big {
+    margin-top: var(--sp-3);
+    font-size: var(--fs-2xl);
+    font-weight: 700;
+    color: var(--c-amber-600);
+}
+
+.option-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+}
+
+.option-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 1px solid var(--c-border);
+    border-radius: var(--r-pill);
+    background: var(--c-surface);
+    font-size: var(--fs-sm);
+}
+
+.dot {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .6);
+}
+
+/* ---------- Kelola produk ---------- */
+.product-cell {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+}
+
+.product-cell strong {
+    display: block;
+}
+
+.product-cell span {
+    font-size: var(--fs-xs);
+    color: var(--c-muted);
+}
+
+.thumb-art {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    overflow: hidden;
+    border: 1px solid var(--c-border);
+    border-radius: var(--r-sm);
+}
+
+.image-field {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-4);
+}
+
+.color-input {
+    width: 64px;
+    height: 46px;
+    padding: 4px;
+    border: 1px solid var(--c-border-strong);
+    border-radius: var(--r-md);
+    background: var(--c-surface);
+}
+
+/* ---------- Responsif ---------- */
+@media (max-width: 1080px) {
+    .product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 860px) {
+    .hero-grid,
+    .detail {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-art {
+        width: 100%;
+        max-width: 420px;
+        margin-inline: auto;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--sp-3);
+    }
+
+    .steps {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .info-strip .card {
+        grid-template-columns: 1fr;
+    }
+
+    .info-item + .info-item {
+        border-left: 0;
+        border-top: 1px solid var(--c-border);
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        padding: var(--sp-8) 0 var(--sp-12);
+    }
+
+    .product-body h3 {
+        font-size: var(--fs-lg);
+    }
+
+    .steps {
+        grid-template-columns: 1fr;
+    }
+
+    .cta-band {
+        padding: var(--sp-6);
+    }
+
+    .section-head h2,
+    .cta-band h2 {
+        font-size: var(--fs-2xl);
+    }
+
+    .rating-chip {
+        left: 8px;
+    }
+}
